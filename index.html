@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mike McCarty: applied AI systems for real operations. Flight-school operations, a college football coaching platform, and AI evaluation work.">
+<title>Mike McCarty | Applied AI Systems</title>
+<style>
+:root{color-scheme:light;--ink:#14262d;--muted:#51656b;--soft:#6e8086;--paper:#f7f6f1;--card:#fff;--line:#dbe3de;--accent:#17614f;--accent-soft:#e6f0ea;--tag:#eef2ef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1000px;margin:auto;padding-inline:clamp(22px,6vw,64px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
+.brand{font-weight:760;letter-spacing:-.03em}
+nav{display:flex;gap:20px;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.hero{padding:clamp(52px,9vw,104px) 0 40px}
+.eyebrow{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:760}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(40px,6.6vw,70px);line-height:1.04;letter-spacing:-.06em;margin:14px 0 22px;max-width:820px}
+.lead{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:760px;margin-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:44px 0 8px}
+.stat{background:var(--card);padding:20px 20px 18px}
+.stat b{display:block;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:6px}
+section{padding:46px 0;border-top:1px solid var(--line)}
+.hero+section{border-top:0}
+h2{font-size:clamp(26px,3.6vw,34px);letter-spacing:-.04em;line-height:1.2;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:720px}
+.case{display:grid;grid-template-columns:210px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:6px}
+.meta{font-size:13.5px;color:var(--muted);line-height:1.55}
+.meta .num{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:760;margin-bottom:8px}
+.meta dl{margin:0}
+.meta dt{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-top:12px}
+.meta dd{margin:2px 0 0}
+h3{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0 0 10px}
+.case p{margin-bottom:14px}
+ul.points{margin:0 0 16px;padding-left:20px}
+ul.points li{margin-bottom:8px}
+ul.points li::marker{color:var(--accent)}
+.result{background:var(--accent-soft);border-radius:8px;padding:12px 16px;font-size:15px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{background:var(--tag);border-radius:4px;padding:3px 9px;font-size:12.5px;color:var(--muted)}
+.evidence{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;color:var(--muted);margin-top:4px}
+.evidence::before{content:"";width:7px;height:7px;border-radius:50%;background:#9aaba5}
+.evidence.public::before{background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px 18px;display:flex;flex-direction:column}
+.item h4{font-size:17px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.3}
+.item p{font-size:15px;color:var(--muted);margin-bottom:14px;flex:1}
+.item .evidence{margin-top:0}
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 36px;margin-top:6px}
+.principles h4{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+.principles p{margin:0;color:var(--muted);font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.skills li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px}
+.about{max-width:760px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block:26px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.case{grid-template-columns:1fr;gap:12px}.meta dl{display:flex;flex-wrap:wrap;gap:0 22px}.grid,.principles{grid-template-columns:1fr}nav{display:none}}
+@media print{body{background:#fff}.wrap{max-width:none;padding-inline:0}nav{display:none}.hero{padding-top:18px}h1{font-size:40px}section,.case,.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="brand">Mike McCarty</span>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#more">Also built</a><a href="#approach">Approach</a><a href="https://github.com/Born14">GitHub</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="eyebrow">Applied AI · Operations · Education</div>
+  <h1>AI systems that hold up in real work.</h1>
+  <p class="lead">I'm a former college football offensive coordinator who now builds AI-enabled operations tools for a four-location flight school. I take busy, deadline-driven workflows like game weeks, sales leads and nightly reporting and turn them into systems with clear rules, human review and evidence that they work.</p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><b>Jun 2026</b><span>nightly operations reporting in production ever since</span></div>
+    <div class="stat" role="listitem"><b>312</b><span>automated tests on the flight-school CRM</span></div>
+    <div class="stat" role="listitem"><b>767</b><span>structured rule cards in a coaching knowledge base</span></div>
+    <div class="stat" role="listitem"><b>7</b><span>opponent scouting reports produced in the 2026 season</span></div>
+  </div>
+</div>
+
+<section id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Selected work</h2>
+  <p class="sub">Three systems built for real people, used under real time pressure.</p>
+
+  <article class="case">
+    <div class="meta">
+      <span class="num">01 · Aviation</span>
+      <dl>
+        <dt>When</dt><dd>2026 – present</dd>
+        <dt>Users</dt><dd>Leadership and chief pilots at a 4-location flight school</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Operations reporting and a lead CRM for a flight school</h3>
+      <ul class="points">
+        <li><strong>Nightly operations report.</strong> Pulls schedules, cancellations, flight hours, receivables and maintenance from the school's scheduling platform for all four locations and sends one report to leadership. It has run every night since June 2026, and I moved it from a laptop task to a self-hosted Linux server.</li>
+        <li><strong>Custom MCP connector.</strong> Leadership can query live operations data from their own AI assistant. It uses OAuth sign-in with an allowlist and read-only tools. The few write actions are limited to one location, and each needs a preview, an explicit confirmation and an audit-log entry.</li>
+        <li><strong>Lead CRM.</strong> Website-form intake, lead-to-customer matching, text and email follow-ups, and recorded calls transcribed locally with Whisper. AI drafts lead briefs and replies. A person approves every message before it goes out, and a grounding check blocks AI answers that include details not found in the source material.</li>
+      </ul>
+      <p class="result"><strong>Result:</strong> daily reporting has run in production for six months, and the CRM and connector are live and in daily use. AI calls run with tools disabled and must return schema-validated output.</p>
+      <ul class="tags"><li>Python</li><li>Starlette</li><li>SQLite</li><li>MCP</li><li>OAuth 2.1</li><li>Claude</li><li>Whisper</li><li>Twilio</li><li>systemd</li></ul>
+      <p><span class="evidence">Private (contains client data). Walkthrough with synthetic data available on request.</span></p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="meta">
+      <span class="num">02 · Education</span>
+      <dl>
+        <dt>When</dt><dd>2025 – 2026 season</dd>
+        <dt>Users</dt><dd>An NCAA Division III offensive coaching staff</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>A coaching platform built around a structured knowledge base</h3>
+      <p>As offensive coordinator, I turned an entire offense into something people and AI agents could both work from reliably.</p>
+      <ul class="points">
+        <li><strong>Knowledge base.</strong> 767 rule cards hold the offense's vocabulary, rules and decisions. Every AI agent reads from this single source.</li>
+        <li><strong>Rules-based play engine.</strong> Turns a play call into all eleven player assignments. About 3,800 automated checks guard it, and the site redeploys only when the full suite passes.</li>
+        <li><strong>Staff site and scouting.</strong> Coach workspaces, practice plans, printable call and install sheets, a film room fed from game video, and a weekly pipeline that turns opponent film data into a scouting report.</li>
+        <li><strong>Two AI coding agents on one codebase.</strong> OpenAI Codex and Claude worked under written agent rules and a shared hand-off log. Codex built the scouting-report pipeline. Local Whisper transcribes play-call audio.</li>
+      </ul>
+      <p class="result"><strong>Result:</strong> the staff used it through the full 2026 season. It produced seven documented opponent scouting reports, and its history holds more than 4,000 commits.</p>
+      <ul class="tags"><li>OpenAI Codex</li><li>Claude Agent SDK</li><li>MCP</li><li>JavaScript</li><li>Python</li><li>Whisper</li><li>three.js</li><li>CI-gated deploys</li></ul>
+      <p><span class="evidence">Private (team data). Demo video and a redacted sample report available on request.</span></p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="meta">
+      <span class="num">03 · Commerce</span>
+      <dl>
+        <dt>When</dt><dd>2025 – 2026</dd>
+        <dt>Product</dt><dd>ListWAI</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Multimodal AI for online sellers</h3>
+      <p>Drawing on my experience running an e-commerce business, I built a web app that turns product photos into marketplace-ready listings.</p>
+      <ul class="points">
+        <li>A vision model reads the photos and drafts the title, category and item specifics. The seller edits the fields, and the listing publishes through eBay's Trading and Metadata APIs.</li>
+        <li>It includes user accounts, subscription billing and a fallback model provider.</li>
+      </ul>
+      <p class="result"><strong>Result:</strong> a complete photo-to-listing workflow built over 17 months and more than 400 commits, designed to cut repetitive data entry for sellers.</p>
+      <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Gemini / Vertex AI</li><li>Postgres</li><li>Redis</li><li>Stripe</li><li>eBay APIs</li><li>Vercel</li></ul>
+      <p><span class="evidence">Private repository. Product walkthrough available on request.</span></p>
+    </div>
+  </article>
+</section>
+
+<section id="more" aria-labelledby="more-h">
+  <h2 id="more-h">Also built: evaluation and agent infrastructure</h2>
+  <p class="sub">Side work on the hard part of applied AI: knowing when to trust the output.</p>
+  <div class="grid">
+    <div class="item">
+      <h4>Verify: change receipts for pull requests</h4>
+      <p>A GitHub Action that posts a tamper-evident receipt on each pull request, showing what was checked, what was found and what was not checked. The precision of each check is recorded in a public ledger, pinned to specific commits of open-source projects.</p>
+      <a class="evidence public" href="https://github.com/Born14/verify">Public code and ledger</a>
+    </div>
+    <div class="item">
+      <h4>Evidence-first prediction research</h4>
+      <p>Weather-market forecasting experiments where every test's pass bar was written down and committed before it ran, and failures were recorded as prominently as successes. The first forecasting model failed its bar against the market, so the project changed course.</p>
+      <span class="evidence">Private · 2026</span>
+    </div>
+    <div class="item">
+      <h4>Governed agent platform</h4>
+      <p>An agent runtime where every tool call writes a hash-chained receipt. Requests are routed across Claude, OpenAI, Gemini and local models, with budget limits and circuit breakers.</p>
+      <span class="evidence">Private · 2026</span>
+    </div>
+    <div class="item">
+      <h4>Vibe Starter</h4>
+      <p>A deploy wizard for non-programmers. It connects GitHub, Vercel and a database, lets the user choose Claude, Gemini or OpenAI, and ships a working app.</p>
+      <a class="evidence public" href="https://github.com/Born14/Vibe-Starter">Public code</a>
+    </div>
+  </div>
+</section>
+
+<section id="approach" aria-labelledby="approach-h">
+  <h2 id="approach-h">How I approach AI</h2>
+  <p class="sub">Start with the problem, not the technology.</p>
+  <div class="principles">
+    <div><h4>Learn the work first</h4><p>Sit with the people doing the job, find the workflow that wastes their time, and build for that.</p></div>
+    <div><h4>Give AI rules and sources</h4><p>Put a structured knowledge base and deterministic logic underneath, and let AI work on top of them, not in place of them.</p></div>
+    <div><h4>Keep a human in the loop</h4><p>A person approves anything that reaches a customer, and every action that writes data is previewed, confirmed and logged.</p></div>
+    <div><h4>Measure honestly</h4><p>Set the bar before the test, keep the failures on the record, and teach people to use the system on their own.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="tools-h">
+  <h2 id="tools-h">Hands-on experience</h2>
+  <ul class="skills">
+    <li>OpenAI Codex &amp; ChatGPT</li><li>Claude &amp; Claude Code</li><li>Google Gemini</li><li>MCP servers &amp; connectors</li><li>AI agents &amp; multi-agent workflows</li><li>Speech-to-text (Whisper)</li><li>Knowledge engineering</li><li>Workflow automation</li><li>Data analysis &amp; reporting</li><li>Evaluation &amp; verification</li><li>Python</li><li>TypeScript</li><li>Linux servers</li>
+  </ul>
+</section>
+
+<section aria-labelledby="bg-h">
+  <h2 id="bg-h">Background</h2>
+  <div class="about">
+    <p>My career spans college coaching, entrepreneurship and technology. As a collegiate head coach and offensive coordinator, I spent years teaching complex ideas, developing people and building repeatable systems that had to work every Saturday. I bring that same approach to AI: understand the people, design the system, prove it works, and leave the team able to run it themselves.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Mike McCarty · Auburn–Opelika, Alabama</span>
+  <span><a href="https://github.com/Born14">github.com/Born14</a> · Updated December 2026</span>
+</footer>
+</div>
+</body>
+</html>
