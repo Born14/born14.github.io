@@ -60,6 +60,7 @@ ul.points li::marker{color:var(--accent)}
 .skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .skills li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px}
 .about{max-width:760px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}.timeline li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:0 0 22px 20px;position:relative}.timeline li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}.timeline .yr{font-size:13px;font-weight:700;color:var(--accent);padding-top:2px;font-variant-numeric:tabular-nums}.timeline b{letter-spacing:-.01em}.timeline p{margin:4px 0 0;color:var(--muted);font-size:15px}.edu{color:var(--muted);font-size:14px;margin:6px 0 0}@media(max-width:760px){.timeline li{grid-template-columns:1fr;gap:2px}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block:26px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.case{grid-template-columns:1fr;gap:12px}.meta dl{display:flex;flex-wrap:wrap;gap:0 22px}.grid,.principles{grid-template-columns:1fr}nav{display:none}}
 @media print{body{background:#fff}.wrap{max-width:none;padding-inline:0}nav{display:none}.hero{padding-top:18px}h1{font-size:40px}section,.case,.item{break-inside:avoid}}
@@ -76,7 +77,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;paddin
 <div class="hero">
   <div class="eyebrow">Applied AI · Operations · Education</div>
   <h1>AI systems that hold up in real work.</h1>
-  <p class="lead">I'm a former college football offensive coordinator who now builds AI-enabled operations tools at Aspire Aviation, a flight school with four locations in Alabama and Mississippi. I take busy, deadline-driven workflows like game weeks, sales leads and nightly reporting and turn them into systems with clear rules, human review and evidence that they work.</p>
+  <p class="lead">I'm a former college head football coach and offensive coordinator who now builds AI-enabled operations tools at Aspire Aviation, a flight school with four locations in Alabama and Mississippi. I take busy, deadline-driven workflows like game weeks, sales leads and nightly reporting and turn them into systems with clear rules, human review and evidence that they work.</p>
   <div class="stats" role="list">
     <div class="stat" role="listitem"><b>Jun 2026</b><span>nightly operations reporting in production ever since</span></div>
     <div class="stat" role="listitem"><b>312</b><span>automated tests on the flight-school CRM</span></div>
@@ -145,7 +146,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;paddin
     </div>
     <div>
       <h3>Multimodal AI for online sellers</h3>
-      <p>Drawing on my experience running an e-commerce business, I built a web app that turns product photos into marketplace-ready listings.</p>
+      <p>Drawing on years of running auctions and sales operations, I built a web app that turns product photos into marketplace-ready listings.</p>
       <ul class="points">
         <li>A vision model reads the photos and drafts the title, category and item specifics. The seller edits the fields, and the listing publishes through eBay's Trading and Metadata APIs.</li>
         <li>It includes user accounts, subscription billing and a fallback model provider.</li>
@@ -202,11 +203,19 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;paddin
   </ul>
 </section>
 
-<section aria-labelledby="bg-h">
+<section id="background" aria-labelledby="bg-h">
   <h2 id="bg-h">Background</h2>
-  <div class="about">
-    <p>My career spans college coaching, entrepreneurship and technology. As a collegiate head coach, and as offensive coordinator at LaGrange College from 2023 to 2026, I spent years teaching complex ideas, developing people and building repeatable systems that had to work every Saturday. I bring that same approach to AI: understand the people, design the system, prove it works, and leave the team able to run it themselves.</p>
-  </div>
+  <p class="sub">Nearly twenty years of building programs, then the systems that run them.</p>
+  <ol class="timeline">
+    <li><span class="yr">2026 – now</span><div><b>Aspire Aviation</b> · AI and operations systems<p>Reporting, CRM and AI integrations for a flight school with four locations.</p></div></li>
+    <li><span class="yr">2023 – 2026</span><div><b>LaGrange College</b> (NCAA D-III) · Offensive Coordinator / QB Coach<p>Primary play-caller. The program went from 0–9 in 2023 to 10–2 and 2025 USA South champions, with its first NCAA playoff win. I designed and built the staff's digital football operation.</p></div></li>
+    <li><span class="yr">2018 – 2022</span><div><b>Private sector</b> · Operations Manager &amp; Entrepreneur<p>Ran operations, logistics, auctions and sales for a national real estate marketplace and private ventures.</p></div></li>
+    <li><span class="yr">2017 – 2018</span><div><b>Sumiton Christian High School</b> · Head Football Coach<p>Returned to my alma mater to stabilize the program.</p></div></li>
+    <li><span class="yr">2016</span><div><b>Wollongong Devils</b> (Australia) · Offensive Coordinator<p>Built a pro-style playbook and evaluated a roster of former NCAA Division I and NFL players.</p></div></li>
+    <li><span class="yr">2015 – 2016</span><div><b>Point University</b> (NAIA) · Head Football Coach<p>Took over a 1–9 team and went 9–2 in the first season: the school's first conference title, first NAIA Top-25 ranking and first playoff berth. 2015 Sun Conference Coach of the Year.</p></div></li>
+    <li><span class="yr">2008 – 2015</span><div><b>University of West Alabama</b> (NCAA D-II) · Assistant Coach / Director of Football Operations<p>Rose from student assistant to full-time staff, including a stint as interim head coach. On staff for back-to-back Gulf South Conference titles.</p></div></li>
+  </ol>
+  <p class="edu">M.A.T., Physical Education (2012) and B.S., Sports Management (2008), University of West Alabama.</p>
 </section>
 </main>
 
